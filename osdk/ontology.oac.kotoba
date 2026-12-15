@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-atsurae
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.atsuraeple.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-atsurae")
+  (:iri-base "https://itonami.cloud/ns/atsurae-ple#")
+
+  (class :atsurae-ple/FeatureNode
+    (:extends [:kotoba/Resource])
+    (:implements [:atsurae-ple/DomainGovernedArtifact])
+    (:primary-key :atsurae-ple/featureId)
+    (:required [:atsurae-ple/featureId :atsurae-ple/featureName :atsurae-ple/featureType :atsurae-ple/isPlatformFeature :atsurae-ple/featureLevel :atsurae-ple/lastModified :atsurae-ple/variantId :atsurae-ple/snapshotId])
+    (:invariant "A variant is valid if and only if every selected feature satisfies all active requires constraints and no excluded feature is selected.")
+    (:meaning "Structural validity gate"))
+
+  (class :atsurae-ple/FeatureConstraint
+    (:extends [:kotoba/Resource])
+    (:implements [:atsurae-ple/DomainGovernedArtifact])
+    (:primary-key :atsurae-ple/constraintId)
+    (:required [:atsurae-ple/constraintId :atsurae-ple/constraintType :atsurae-ple/constraintDescription :atsurae-ple/isActive :atsurae-ple/featureId])
+    (:invariant "Platform features (robot-base, locomotion, power) are mandatory and cannot be deselected in any variant derivation.")
+    (:meaning "Platform feature protection"))
+
+  (class :atsurae-ple/ProductVariant
+    (:extends [:kotoba/Resource])
+    (:implements [:atsurae-ple/DomainGovernedArtifact])
+    (:primary-key :atsurae-ple/variantId)
+    (:required [:atsurae-ple/variantId :atsurae-ple/variantName :atsurae-ple/selectedFeatureCount :atsurae-ple/isValid :atsurae-ple/derivedAt :atsurae-ple/variantBomId])
+    (:invariant "A variant BOM contains exactly those components bound by the features selected in its parent variant, with no orphan or unbound components.")
+    (:meaning "BOM derivation integrity"))
+
+  (class :atsurae-ple/BomComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:atsurae-ple/DomainGovernedArtifact])
+    (:primary-key :atsurae-ple/componentId)
+    (:required [:atsurae-ple/componentId :atsurae-ple/componentName :atsurae-ple/componentCategory :atsurae-ple/unitCost :atsurae-ple/isManufactured :atsurae-ple/variantBomId])
+    (:invariant "Once captured, a FeatureModelSnapshot is immutable; subsequent model edits do not retroactively alter captured feature counts or variant der")
+    (:meaning "Snapshot integrity"))
+
+  (class :atsurae-ple/VariantBom
+    (:extends [:kotoba/Resource])
+    (:implements [:atsurae-ple/DomainGovernedArtifact])
+    (:primary-key :atsurae-ple/variantBomId)
+    (:required [:atsurae-ple/variantBomId :atsurae-ple/totalComponentCount :atsurae-ple/totalCost :atsurae-ple/composedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The composed bill of materials for a specific product variant, listing all components bound by the selected features."))
+
+  (class :atsurae-ple/FeatureModelSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:atsurae-ple/DomainGovernedArtifact])
+    (:primary-key :atsurae-ple/snapshotId)
+    (:required [:atsurae-ple/snapshotId :atsurae-ple/snapshotLabel :atsurae-ple/totalFeatureCount :atsurae-ple/validVariantCount :atsurae-ple/capturedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable snapshot of the feature model at a point in time, used for derivation and reporting."))
+
+  (relation :atsurae-ple/featureHasConstraint
+    (:from :atsurae-ple/FeatureNode)
+    (:to :atsurae-ple/FeatureConstraint)
+    (:foreign-key :atsurae-ple/featureId))
+
+  (relation :atsurae-ple/variantSelectsFeature
+    (:from :atsurae-ple/ProductVariant)
+    (:to :atsurae-ple/FeatureNode)
+    (:foreign-key :atsurae-ple/variantId))
+
+  (relation :atsurae-ple/variantBomContainsComponent
+    (:from :atsurae-ple/VariantBom)
+    (:to :atsurae-ple/BomComponent)
+    (:foreign-key :atsurae-ple/variantBomId))
+
+  (relation :atsurae-ple/variantBomBelongsToVariant
+    (:from :atsurae-ple/VariantBom)
+    (:to :atsurae-ple/ProductVariant)
+    (:foreign-key :atsurae-ple/variantBomId))
+
+  (relation :atsurae-ple/snapshotCapturesFeature
+    (:from :atsurae-ple/FeatureModelSnapshot)
+    (:to :atsurae-ple/FeatureNode)
+    (:foreign-key :atsurae-ple/snapshotId))
+
+  (action :atsurae-ple/derive-valid-variant
+    (:target :atsurae-ple/ProductVariant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints."))
+
+  (action :atsurae-ple/compose-variant-bom
+    (:target :atsurae-ple/VariantBom)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compose a bill of materials for a product variant by binding components to each selected feature."))
+
+  (action :atsurae-ple/capture-model-snapshot
+    (:target :atsurae-ple/FeatureModelSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Capture an immutable snapshot of the current feature model state for derivation and reporting."))
+
+  (action :atsurae-ple/validate-feature-constraint
+    (:target :atsurae-ple/FeatureConstraint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate that a feature constraint is structurally consistent with the current feature model topology."))
+
+  (action :atsurae-ple/register-bom-component
+    (:target :atsurae-ple/BomComponent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new component into the parts catalog for binding to feature selections."))
+
+)
