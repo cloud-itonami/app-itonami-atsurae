@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-atsurae-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAtsurae",
+  "ontologySha256": "2c1b0216b21831002fc909c574fae49273c127aa9f412bba5ed820ba3d697f74",
+  "ontologyMetadataSha256": "cdb15e115fd6d2bdbbd7553e3f81ebcf3e3731008c1f4a44db33025ce32801cd",
+  "sdkTreeSha256": "c39be81d4dbbd152f16aa6fe8e31fd566b987792cd54b4df77617ce8a68312a1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e2da72f816bb5934468e45e76e2183199572eb9dc0ee562c54ab8bae1cd25c01"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8ba77ed7cfd0bca8634b5f7e943b507b2c5c0a8fea5111dff2542c1b2463314c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "193d19b73a0555046ce4b13cb5f6eab27e3eb8e63f5dbc1bd9bc365439658e24"
+    },
+    {
+      "path": "sdk/ontology/actions/captureModelSnapshot.ts",
+      "sha256": "bb12e33ec0734a36e2e8921ab20b2a063d612810149146abb4f64f000d76d92f"
+    },
+    {
+      "path": "sdk/ontology/actions/composeVariantBom.ts",
+      "sha256": "5314cff8756073cc1193095e55095451cadfd86d15d28802ac042ce3956b34ec"
+    },
+    {
+      "path": "sdk/ontology/actions/deriveValidVariant.ts",
+      "sha256": "c5ddced9d011e8665857089fb9f66c1b2b516d3543a01615004eacc44299ba94"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBomComponent.ts",
+      "sha256": "e096772f693ed0f2de8e287f55fecaf6562bd31ccabd59681d57d51f3f7151bc"
+    },
+    {
+      "path": "sdk/ontology/actions/validateFeatureConstraint.ts",
+      "sha256": "bbaf1bfd64d828622bc8b37441933a7e86fd58c382b76035b721fe449181e113"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f352a8cc336caa0bb63ba8acd5c46610b6974800300df88d46d1c8c848646a37"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "70eb835eaeb2c0ca48d866fe4c0706006990d3bb875284c2b9b757f2c3eca2d5"
+    },
+    {
+      "path": "sdk/ontology/objects/BomComponent.ts",
+      "sha256": "8e4fc5f7e4c9064df58c458e48c37bfffe26af2acdb319dbc229b73295371a08"
+    },
+    {
+      "path": "sdk/ontology/objects/FeatureConstraint.ts",
+      "sha256": "9f6e16fa4bee1e252cd8d6f0db0f5298e1dee590e55b40284f5e676a4e3b5b84"
+    },
+    {
+      "path": "sdk/ontology/objects/FeatureModelSnapshot.ts",
+      "sha256": "9abfad7b7faf0b7cbb4959e09503aef9a6421807a46ae58408f71046250792f7"
+    },
+    {
+      "path": "sdk/ontology/objects/FeatureNode.ts",
+      "sha256": "3a24ecf5dc1f52c5642d3861fb3f06ea7b8e66d3d3e62f54d83ff668db6debb2"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductVariant.ts",
+      "sha256": "35b4089dc332ed9da8359468cabd5fcdaa3d39ec10b6c5476aab8a3da1eac36c"
+    },
+    {
+      "path": "sdk/ontology/objects/VariantBom.ts",
+      "sha256": "6eac996b14d7f8f01ec801eff388d9b30cd16e2424dbd5dcda3893d8d3064a43"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
