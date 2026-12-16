@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateFeatureConstraint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    constraintDescription: {
-      displayName: 'ConstraintDescription';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     constraintId: {
@@ -47,8 +47,8 @@ export namespace validateFeatureConstraint {
       nullable: false;
       type: 'string';
     };
-    featureId: {
-      displayName: 'FeatureId';
+    featureNodeId: {
+      displayName: 'FeatureNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,11 +59,35 @@ export namespace validateFeatureConstraint {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isSatisfied: {
+      displayName: 'IsSatisfied';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceFeatureId: {
+      displayName: 'SourceFeatureId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    targetFeatureId: {
+      displayName: 'TargetFeatureId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,10 @@ export namespace validateFeatureConstraint {
   };
 
   /**
-   * Validate that a feature constraint is structurally consistent with the current feature model topology.
+   * Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest.
    */
   export interface Params {
-    readonly constraintDescription: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly constraintId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +119,19 @@ export namespace validateFeatureConstraint {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly featureId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly featureNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isSatisfied?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceFeatureId: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetFeatureId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace validateFeatureConstraint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Validate that a feature constraint is structurally consistent with the current feature model topology.
+     * Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateFeatureConstraint.Params,
@@ -124,28 +156,32 @@ export namespace validateFeatureConstraint {
 }
 
 /**
- * Validate that a feature constraint is structurally consistent with the current feature model topology.
+ * Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} constraintDescription
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} constraintId
  * @param {ActionParam.PrimitiveType<"string">} constraintType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [featureId]
+ * @param {ActionParam.PrimitiveType<"string">} [featureNodeId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSatisfied]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceFeatureId
+ * @param {ActionParam.PrimitiveType<"string">} targetFeatureId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateFeatureConstraint extends ActionDefinition<validateFeatureConstraint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateFeatureConstraint';
-    description: 'Validate that a feature constraint is structurally consistent with the current feature model topology.';
+    description: 'Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest.';
     displayName: 'Validate Feature Constraint';
     modifiedEntities: {
       FeatureConstraint: {

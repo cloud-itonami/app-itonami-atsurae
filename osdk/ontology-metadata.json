@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-model-snapshot": {
       "apiName": "capture-model-snapshot",
-      "description": "Capture an immutable snapshot of the current feature model state for derivation and reporting.",
+      "description": "Creates an immutable snapshot of the current feature model tree and constraint graph, computing total counts and a content digest.",
       "displayName": "Capture Model Snapshot",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capturedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CapturedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -100,6 +109,33 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SnapshotDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "snapshotId": {
           "dataType": {
             "type": "string"
@@ -109,12 +145,12 @@
           "required": true,
           "typeClasses": []
         },
-        "snapshotLabel": {
+        "totalConstraintCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "SnapshotLabel",
+          "displayName": "TotalConstraintCount",
           "required": true,
           "typeClasses": []
         },
@@ -142,7 +178,7 @@
           },
           "description": "",
           "displayName": "ValidVariantCount",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -160,7 +196,7 @@
     },
     "compose-variant-bom": {
       "apiName": "compose-variant-bom",
-      "description": "Compose a bill of materials for a product variant by binding components to each selected feature.",
+      "description": "Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features.",
       "displayName": "Compose Variant BOM",
       "operations": [
         {
@@ -169,13 +205,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "composedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ComposedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -257,6 +302,33 @@
               }
             }
           }
+        },
+        "isComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "totalComponentCount": {
           "dataType": {
@@ -302,6 +374,15 @@
           "displayName": "VariantBomId",
           "required": true,
           "typeClasses": []
+        },
+        "variantId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VariantId",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.compose-variant-bom",
@@ -309,7 +390,7 @@
     },
     "derive-valid-variant": {
       "apiName": "derive-valid-variant",
-      "description": "Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints.",
+      "description": "Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes.",
       "displayName": "Derive Valid Variant",
       "operations": [
         {
@@ -318,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -407,21 +497,48 @@
             }
           }
         },
-        "isValid": {
+        "isDerivable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "IsDerivable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "platformTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlatformTier",
           "required": true,
           "typeClasses": []
         },
-        "selectedFeatureCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SelectedFeatureCount",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "selectedFeatureIds": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SelectedFeatureIds",
           "required": true,
           "typeClasses": []
         },
@@ -441,15 +558,6 @@
           "description": "",
           "displayName": "ValidationDigest",
           "required": true,
-          "typeClasses": []
-        },
-        "variantBomId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VariantBomId",
-          "required": false,
           "typeClasses": []
         },
         "variantId": {
@@ -476,7 +584,7 @@
     },
     "register-bom-component": {
       "apiName": "register-bom-component",
-      "description": "Register a new component into the parts catalog for binding to feature selections.",
+      "description": "Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata.",
       "displayName": "Register BOM Component",
       "operations": [
         {
@@ -485,13 +593,13 @@
         }
       ],
       "parameters": {
-        "componentCategory": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentCategory",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "componentId": {
@@ -592,12 +700,48 @@
             }
           }
         },
-        "isManufactured": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsManufactured",
+          "displayName": "IsRegistered",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "partNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PartNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "quantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Quantity",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -607,7 +751,7 @@
           },
           "description": "",
           "displayName": "UnitCost",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,7 +787,7 @@
     },
     "validate-feature-constraint": {
       "apiName": "validate-feature-constraint",
-      "description": "Validate that a feature constraint is structurally consistent with the current feature model topology.",
+      "description": "Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest.",
       "displayName": "Validate Feature Constraint",
       "operations": [
         {
@@ -652,13 +796,13 @@
         }
       ],
       "parameters": {
-        "constraintDescription": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConstraintDescription",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "constraintId": {
@@ -724,12 +868,12 @@
             }
           }
         },
-        "featureId": {
+        "featureNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FeatureId",
+          "displayName": "FeatureNodeId",
           "required": false,
           "typeClasses": []
         },
@@ -768,12 +912,48 @@
             }
           }
         },
-        "isActive": {
+        "isSatisfied": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsSatisfied",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceFeatureId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceFeatureId",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetFeatureId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetFeatureId",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-atsurae under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BomComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,9 +1093,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingBom",
+          "apiName": "parentBom",
           "cardinality": "ONE",
-          "displayName": "containingBom",
+          "displayName": "parentBom",
           "foreignKeyPropertyApiName": "variantBomId",
           "linkTypeRid": "ri.VariantBom.variant-bom-contains-component.BomComponent",
           "objectTypeApiName": "VariantBom",
@@ -934,7 +1106,7 @@
         "aliases": [],
         "apiName": "BomComponent",
         "datasources": [],
-        "description": "A part or component that can be bound to a feature selection and composed into a variant's bill of materials.",
+        "description": "A single component entry in a bill of materials, bound to a feature selection and carrying manufacturing metadata.",
         "displayName": "BOM Component",
         "icon": {
           "color": "#2D72D2",
@@ -944,12 +1116,12 @@
         "pluralDisplayName": "",
         "primaryKey": "componentId",
         "properties": {
-          "componentCategory": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentCategory",
-            "rid": "ri.BomComponent.componentCategory",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BomComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1028,12 +1200,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isManufactured": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsManufactured",
-            "rid": "ri.BomComponent.isManufactured",
+            "displayName": "IsRegistered",
+            "rid": "ri.BomComponent.isRegistered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BomComponent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "partNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PartNumber",
+            "rid": "ri.BomComponent.partNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.BomComponent.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BomComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1098,7 +1318,7 @@
     "FeatureConstraint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1107,11 +1327,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedFeature",
+          "apiName": "sourceFeature",
           "cardinality": "ONE",
-          "displayName": "constrainedFeature",
-          "foreignKeyPropertyApiName": "featureId",
-          "linkTypeRid": "ri.FeatureNode.feature-has-constraint.FeatureConstraint",
+          "displayName": "sourceFeature",
+          "foreignKeyPropertyApiName": "featureNodeId",
+          "linkTypeRid": "ri.FeatureNode.feature-node-has-constraint.FeatureConstraint",
           "objectTypeApiName": "FeatureNode",
           "status": "ACTIVE"
         }
@@ -1120,7 +1340,7 @@
         "aliases": [],
         "apiName": "FeatureConstraint",
         "datasources": [],
-        "description": "A structural constraint between two features: requires, excludes, or binds a part to a feature selection.",
+        "description": "A structural constraint between feature nodes (requires, excludes, binds) that governs valid variant derivation.",
         "displayName": "Feature Constraint",
         "icon": {
           "color": "#2D72D2",
@@ -1130,12 +1350,12 @@
         "pluralDisplayName": "",
         "primaryKey": "constraintId",
         "properties": {
-          "constraintDescription": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConstraintDescription",
-            "rid": "ri.FeatureConstraint.constraintDescription",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FeatureConstraint.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1202,12 +1422,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "featureId": {
+          "featureNodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FeatureId",
-            "rid": "ri.FeatureConstraint.featureId",
+            "displayName": "FeatureNodeId",
+            "rid": "ri.FeatureConstraint.featureNodeId",
             "status": {
               "type": "active"
             },
@@ -1226,12 +1446,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isSatisfied": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.FeatureConstraint.isActive",
+            "displayName": "IsSatisfied",
+            "rid": "ri.FeatureConstraint.isSatisfied",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FeatureConstraint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FeatureConstraint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceFeatureId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceFeatureId",
+            "rid": "ri.FeatureConstraint.sourceFeatureId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetFeatureId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetFeatureId",
+            "rid": "ri.FeatureConstraint.targetFeatureId",
             "status": {
               "type": "active"
             },
@@ -1272,7 +1540,7 @@
     "FeatureModelSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1281,10 +1549,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "capturedFeatures",
+          "apiName": "capturedNodes",
           "cardinality": "MANY",
-          "displayName": "capturedFeatures",
-          "linkTypeRid": "ri.FeatureModelSnapshot.snapshot-captures-feature.FeatureNode",
+          "displayName": "capturedNodes",
+          "linkTypeRid": "ri.FeatureModelSnapshot.feature-model-snapshot-captures.FeatureNode",
           "objectTypeApiName": "FeatureNode",
           "status": "ACTIVE"
         }
@@ -1293,7 +1561,7 @@
         "aliases": [],
         "apiName": "FeatureModelSnapshot",
         "datasources": [],
-        "description": "An immutable snapshot of the feature model at a point in time, used for derivation and reporting.",
+        "description": "An immutable point-in-time capture of the entire feature model tree and its constraint graph.",
         "displayName": "Feature Model Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1303,6 +1571,18 @@
         "pluralDisplayName": "",
         "primaryKey": "snapshotId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FeatureModelSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capturedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1363,6 +1643,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FeatureModelSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FeatureModelSnapshot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SnapshotDigest",
+            "rid": "ri.FeatureModelSnapshot.snapshotDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "snapshotId": {
             "dataType": {
               "type": "string"
@@ -1375,12 +1691,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotLabel": {
+          "totalConstraintCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "SnapshotLabel",
-            "rid": "ri.FeatureModelSnapshot.snapshotLabel",
+            "displayName": "TotalConstraintCount",
+            "rid": "ri.FeatureModelSnapshot.totalConstraintCount",
             "status": {
               "type": "active"
             },
@@ -1445,7 +1761,7 @@
     "FeatureNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1457,8 +1773,17 @@
           "apiName": "constraints",
           "cardinality": "MANY",
           "displayName": "constraints",
-          "linkTypeRid": "ri.FeatureNode.feature-has-constraint.FeatureConstraint",
+          "linkTypeRid": "ri.FeatureNode.feature-node-has-constraint.FeatureConstraint",
           "objectTypeApiName": "FeatureConstraint",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "snapshot",
+          "cardinality": "ONE",
+          "displayName": "snapshot",
+          "foreignKeyPropertyApiName": "snapshotId",
+          "linkTypeRid": "ri.FeatureModelSnapshot.feature-model-snapshot-captures.FeatureNode",
+          "objectTypeApiName": "FeatureModelSnapshot",
           "status": "ACTIVE"
         },
         {
@@ -1466,17 +1791,26 @@
           "cardinality": "ONE",
           "displayName": "selectingVariant",
           "foreignKeyPropertyApiName": "variantId",
-          "linkTypeRid": "ri.ProductVariant.variant-selects-feature.FeatureNode",
+          "linkTypeRid": "ri.ProductVariant.product-variant-selects-feature.FeatureNode",
           "objectTypeApiName": "ProductVariant",
           "status": "ACTIVE"
         },
         {
-          "apiName": "capturingSnapshot",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "capturingSnapshot",
-          "foreignKeyPropertyApiName": "snapshotId",
-          "linkTypeRid": "ri.FeatureModelSnapshot.snapshot-captures-feature.FeatureNode",
-          "objectTypeApiName": "FeatureModelSnapshot",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.atsurae-product-line-engineering-to-repository-anchor.FeatureNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.atsurae-product-line-engineering-to-canonical-parent.FeatureNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1484,7 +1818,7 @@
         "aliases": [],
         "apiName": "FeatureNode",
         "datasources": [],
-        "description": "A single feature in the product-line feature model, typed as mandatory, optional, xor, or or, with structural constraints to other features.",
+        "description": "A single feature in the product-line feature model tree, carrying selection semantics (mandatory, optional, xor, or) and structural constraints.",
         "displayName": "Feature Node",
         "icon": {
           "color": "#2D72D2",
@@ -1492,14 +1826,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "featureId",
+        "primaryKey": "featureNodeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FeatureNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.FeatureNode.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Depth",
+            "rid": "ri.FeatureNode.depth",
             "status": {
               "type": "active"
             },
@@ -1530,30 +1888,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "featureId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FeatureId",
-            "rid": "ri.FeatureNode.featureId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "featureLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FeatureLevel",
-            "rid": "ri.FeatureNode.featureLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "featureName": {
             "dataType": {
               "type": "string"
@@ -1566,12 +1900,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "featureType": {
+          "featureNodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FeatureType",
-            "rid": "ri.FeatureNode.featureType",
+            "displayName": "FeatureNodeId",
+            "rid": "ri.FeatureNode.featureNodeId",
             "status": {
               "type": "active"
             },
@@ -1590,12 +1924,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPlatformFeature": {
+          "isRoot": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPlatformFeature",
-            "rid": "ri.FeatureNode.isPlatformFeature",
+            "displayName": "IsRoot",
+            "rid": "ri.FeatureNode.isRoot",
             "status": {
               "type": "active"
             },
@@ -1608,6 +1942,42 @@
             },
             "displayName": "LastModified",
             "rid": "ri.FeatureNode.lastModified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FeatureNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FeatureNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "selectionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SelectionType",
+            "rid": "ri.FeatureNode.selectionType",
             "status": {
               "type": "active"
             },
@@ -1665,14 +2035,14 @@
         },
         "rid": "ri.FeatureNode",
         "status": "ACTIVE",
-        "titleProperty": "featureId"
+        "titleProperty": "featureNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProductVariant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1684,16 +2054,15 @@
           "apiName": "selectedFeatures",
           "cardinality": "MANY",
           "displayName": "selectedFeatures",
-          "linkTypeRid": "ri.ProductVariant.variant-selects-feature.FeatureNode",
+          "linkTypeRid": "ri.ProductVariant.product-variant-selects-feature.FeatureNode",
           "objectTypeApiName": "FeatureNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "bomVariant",
-          "cardinality": "ONE",
-          "displayName": "bomVariant",
-          "foreignKeyPropertyApiName": "variantBomId",
-          "linkTypeRid": "ri.VariantBom.variant-bom-belongs-to-variant.ProductVariant",
+          "apiName": "bomRecords",
+          "cardinality": "MANY",
+          "displayName": "bomRecords",
+          "linkTypeRid": "ri.ProductVariant.product-variant-has-bom.VariantBom",
           "objectTypeApiName": "VariantBom",
           "status": "ACTIVE"
         }
@@ -1702,7 +2071,7 @@
         "aliases": [],
         "apiName": "ProductVariant",
         "datasources": [],
-        "description": "A valid configuration derived from the feature model, representing a configured-to-order product (誂え).",
+        "description": "A valid configured-to-order product variant derived from the feature model, representing a specific selection of features.",
         "displayName": "Product Variant",
         "icon": {
           "color": "#2D72D2",
@@ -1712,6 +2081,18 @@
         "pluralDisplayName": "",
         "primaryKey": "variantId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProductVariant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1772,24 +2153,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isDerivable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.ProductVariant.isValid",
+            "displayName": "IsDerivable",
+            "rid": "ri.ProductVariant.isDerivable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "selectedFeatureCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SelectedFeatureCount",
-            "rid": "ri.ProductVariant.selectedFeatureCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProductVariant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "platformTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlatformTier",
+            "rid": "ri.ProductVariant.platformTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProductVariant.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "selectedFeatureIds": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SelectedFeatureIds",
+            "rid": "ri.ProductVariant.selectedFeatureIds",
             "status": {
               "type": "active"
             },
@@ -1814,18 +2231,6 @@
             },
             "displayName": "ValidationDigest",
             "rid": "ri.ProductVariant.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "variantBomId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VariantBomId",
-            "rid": "ri.ProductVariant.variantBomId",
             "status": {
               "type": "active"
             },
@@ -1866,7 +2271,7 @@
     "VariantBom": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1875,19 +2280,20 @@
       },
       "linkTypes": [
         {
+          "apiName": "parentVariant",
+          "cardinality": "ONE",
+          "displayName": "parentVariant",
+          "foreignKeyPropertyApiName": "variantId",
+          "linkTypeRid": "ri.ProductVariant.product-variant-has-bom.VariantBom",
+          "objectTypeApiName": "ProductVariant",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "components",
           "cardinality": "MANY",
           "displayName": "components",
           "linkTypeRid": "ri.VariantBom.variant-bom-contains-component.BomComponent",
           "objectTypeApiName": "BomComponent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "bom",
-          "cardinality": "MANY",
-          "displayName": "bom",
-          "linkTypeRid": "ri.VariantBom.variant-bom-belongs-to-variant.ProductVariant",
-          "objectTypeApiName": "ProductVariant",
           "status": "ACTIVE"
         }
       ],
@@ -1895,7 +2301,7 @@
         "aliases": [],
         "apiName": "VariantBom",
         "datasources": [],
-        "description": "The composed bill of materials for a specific product variant, listing all components bound by the selected features.",
+        "description": "A composed bill of materials for a specific product variant, aggregating all components bound by the variant's feature selections.",
         "displayName": "Variant BOM",
         "icon": {
           "color": "#2D72D2",
@@ -1905,6 +2311,18 @@
         "pluralDisplayName": "",
         "primaryKey": "variantBomId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VariantBom.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "composedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1959,6 +2377,42 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.VariantBom.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsComplete",
+            "rid": "ri.VariantBom.isComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VariantBom.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VariantBom.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2024,6 +2478,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "variantId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VariantId",
+            "rid": "ri.VariantBom.variantId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VariantBom",
@@ -2031,54 +2497,176 @@
         "titleProperty": "variantBomId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "atsuraeProductLineEngineeringGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "atsuraeProductLineEngineeringGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.atsurae-product-line-engineering-to-repository-anchor.FeatureNode",
+          "objectTypeApiName": "FeatureNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "atsuraeProductLineEngineeringDomainItems",
+          "cardinality": "MANY",
+          "displayName": "atsuraeProductLineEngineeringDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.atsurae-product-line-engineering-to-canonical-parent.FeatureNode",
+          "objectTypeApiName": "FeatureNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAtsurae",
-    "description": "Ontology for the atsurae PLE layer: a feature model of mandatory/optional/xor/or features with requires/excludes constraints, from which valid variants are derived and each variant's BOM is composed f",
-    "displayName": "Atsurae Product-Line Feature Model",
+    "description": "Product-line engineering ontology for deriving valid product variants from feature models and composing per-variant bills of materials.",
+    "displayName": "Atsurae PLE Feature Model",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-atsurae-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

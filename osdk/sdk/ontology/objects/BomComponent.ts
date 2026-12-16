@@ -17,30 +17,34 @@ import type {
 
 export namespace BomComponent {
   export type PropertyKeys =
-    | 'componentCategory'
+    | 'canonicalTargetId'
     | 'componentId'
     | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isManufactured'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
+    | 'partNumber'
+    | 'quantity'
+    | 'repositoryAnchorId'
     | 'unitCost'
     | 'updatedAt'
     | 'validationDigest'
     | 'variantBomId';
 
   export interface Links {
-    readonly containingBom: $SingleLinkAccessor<VariantBom>;
+    readonly parentBom: $SingleLinkAccessor<VariantBom>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +84,33 @@ export namespace BomComponent {
     /**
      *   property status: active
      *
-     *   display name: 'IsManufactured'
+     *   display name: 'IsRegistered'
      */
-    readonly isManufactured: $PropType['boolean'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PartNumber'
+     */
+    readonly partNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Quantity'
+     */
+    readonly quantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface BomComponent extends $ObjectTypeDefinition {
     strictProps: BomComponent.StrictProps;
     requiredProps: 'componentId';
     apiName: 'BomComponent';
-    description: "A part or component that can be bound to a feature selection and composed into a variant's bill of materials.";
+    description: 'A single component entry in a bill of materials, bound to a feature selection and carrying manufacturing metadata.';
     displayName: 'BOM Component';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface BomComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingBom: $ObjectMetadata.Link<VariantBom, false>;
+      parentBom: $ObjectMetadata.Link<VariantBom, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'componentId';
@@ -161,9 +189,9 @@ export interface BomComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      componentCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +231,33 @@ export interface BomComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsManufactured'
+       *   display name: 'IsRegistered'
        */
-      isManufactured: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PartNumber'
+       */
+      partNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Quantity'
+       */
+      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

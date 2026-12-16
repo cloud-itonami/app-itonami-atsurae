@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.atsuraeple.ontology
+(ontology cloud.itonami.atsuraeproductlineengineering.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-atsurae")
-  (:iri-base "https://itonami.cloud/ns/atsurae-ple#")
+  (:iri-base "https://itonami.cloud/ns/atsurae-product-line-engineering#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :atsurae-ple/FeatureNode
+  (class :atsurae-product-line-engineering/FeatureNode
     (:extends [:kotoba/Resource])
-    (:implements [:atsurae-ple/DomainGovernedArtifact])
-    (:primary-key :atsurae-ple/featureId)
-    (:required [:atsurae-ple/featureId :atsurae-ple/featureName :atsurae-ple/featureType :atsurae-ple/isPlatformFeature :atsurae-ple/featureLevel :atsurae-ple/lastModified :atsurae-ple/variantId :atsurae-ple/snapshotId])
-    (:invariant "A variant is valid if and only if every selected feature satisfies all active requires constraints and no excluded feature is selected.")
-    (:meaning "Structural validity gate"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :atsurae-product-line-engineering/featureNodeId)
+    (:required [:atsurae-product-line-engineering/featureNodeId :atsurae-product-line-engineering/featureName :atsurae-product-line-engineering/selectionType :atsurae-product-line-engineering/isRoot :atsurae-product-line-engineering/depth :atsurae-product-line-engineering/lastModified :atsurae-product-line-engineering/snapshotId :atsurae-product-line-engineering/variantId])
+    (:invariant "Every FeatureNode must have exactly one parent except the root; depth values must be consistent with tree traversal; no cycles are permitted")
+    (:meaning "Structural integrity of the feature model tree"))
 
-  (class :atsurae-ple/FeatureConstraint
+  (class :atsurae-product-line-engineering/FeatureConstraint
     (:extends [:kotoba/Resource])
-    (:implements [:atsurae-ple/DomainGovernedArtifact])
-    (:primary-key :atsurae-ple/constraintId)
-    (:required [:atsurae-ple/constraintId :atsurae-ple/constraintType :atsurae-ple/constraintDescription :atsurae-ple/isActive :atsurae-ple/featureId])
-    (:invariant "Platform features (robot-base, locomotion, power) are mandatory and cannot be deselected in any variant derivation.")
-    (:meaning "Platform feature protection"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :atsurae-product-line-engineering/constraintId)
+    (:required [:atsurae-product-line-engineering/constraintId :atsurae-product-line-engineering/constraintType :atsurae-product-line-engineering/sourceFeatureId :atsurae-product-line-engineering/targetFeatureId :atsurae-product-line-engineering/isSatisfied :atsurae-product-line-engineering/featureNodeId])
+    (:invariant "A constraint of type 'requires' is satisfied only when both source and target features are selected; 'excludes' is satisfied only when at mo")
+    (:meaning "Logical consistency of feature constraints"))
 
-  (class :atsurae-ple/ProductVariant
+  (class :atsurae-product-line-engineering/FeatureModelSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:atsurae-ple/DomainGovernedArtifact])
-    (:primary-key :atsurae-ple/variantId)
-    (:required [:atsurae-ple/variantId :atsurae-ple/variantName :atsurae-ple/selectedFeatureCount :atsurae-ple/isValid :atsurae-ple/derivedAt :atsurae-ple/variantBomId])
-    (:invariant "A variant BOM contains exactly those components bound by the features selected in its parent variant, with no orphan or unbound components.")
-    (:meaning "BOM derivation integrity"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :atsurae-product-line-engineering/snapshotId)
+    (:required [:atsurae-product-line-engineering/snapshotId :atsurae-product-line-engineering/capturedAt :atsurae-product-line-engineering/totalFeatureCount :atsurae-product-line-engineering/totalConstraintCount :atsurae-product-line-engineering/validVariantCount :atsurae-product-line-engineering/snapshotDigest])
+    (:invariant "A ProductVariant is derivable if and only if its selected feature set satisfies every FeatureConstraint in the current model snapshot and al")
+    (:meaning "Validity of derived product variants"))
 
-  (class :atsurae-ple/BomComponent
+  (class :atsurae-product-line-engineering/ProductVariant
     (:extends [:kotoba/Resource])
-    (:implements [:atsurae-ple/DomainGovernedArtifact])
-    (:primary-key :atsurae-ple/componentId)
-    (:required [:atsurae-ple/componentId :atsurae-ple/componentName :atsurae-ple/componentCategory :atsurae-ple/unitCost :atsurae-ple/isManufactured :atsurae-ple/variantBomId])
-    (:invariant "Once captured, a FeatureModelSnapshot is immutable; subsequent model edits do not retroactively alter captured feature counts or variant der")
-    (:meaning "Snapshot integrity"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :atsurae-product-line-engineering/variantId)
+    (:required [:atsurae-product-line-engineering/variantId :atsurae-product-line-engineering/variantName :atsurae-product-line-engineering/selectedFeatureIds :atsurae-product-line-engineering/platformTier :atsurae-product-line-engineering/isDerivable :atsurae-product-line-engineering/derivedAt])
+    (:invariant "A VariantBom is complete only when every BomComponent bound to the variant's selected features is registered; totalCost must equal the sum o")
+    (:meaning "Completeness and accuracy of variant BOMs"))
 
-  (class :atsurae-ple/VariantBom
+  (class :atsurae-product-line-engineering/BomComponent
     (:extends [:kotoba/Resource])
-    (:implements [:atsurae-ple/DomainGovernedArtifact])
-    (:primary-key :atsurae-ple/variantBomId)
-    (:required [:atsurae-ple/variantBomId :atsurae-ple/totalComponentCount :atsurae-ple/totalCost :atsurae-ple/composedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :atsurae-product-line-engineering/componentId)
+    (:required [:atsurae-product-line-engineering/componentId :atsurae-product-line-engineering/componentName :atsurae-product-line-engineering/partNumber :atsurae-product-line-engineering/quantity :atsurae-product-line-engineering/unitCost :atsurae-product-line-engineering/isRegistered :atsurae-product-line-engineering/variantBomId])
+    (:invariant "Once a FeatureModelSnapshot is captured, its totalFeatureCount, totalConstraintCount, and snapshotDigest must remain immutable; any subseque")
+    (:meaning "Point-in-time capture integrity"))
+
+  (class :atsurae-product-line-engineering/VariantBom
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :atsurae-product-line-engineering/variantBomId)
+    (:required [:atsurae-product-line-engineering/variantBomId :atsurae-product-line-engineering/variantId :atsurae-product-line-engineering/totalComponentCount :atsurae-product-line-engineering/totalCost :atsurae-product-line-engineering/composedAt :atsurae-product-line-engineering/isComplete])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The composed bill of materials for a specific product variant, listing all components bound by the selected features."))
+    (:meaning "A composed bill of materials for a specific product variant, aggregating all components bound by the variant's feature selections."))
 
-  (class :atsurae-ple/FeatureModelSnapshot
-    (:extends [:kotoba/Resource])
-    (:implements [:atsurae-ple/DomainGovernedArtifact])
-    (:primary-key :atsurae-ple/snapshotId)
-    (:required [:atsurae-ple/snapshotId :atsurae-ple/snapshotLabel :atsurae-ple/totalFeatureCount :atsurae-ple/validVariantCount :atsurae-ple/capturedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable snapshot of the feature model at a point in time, used for derivation and reporting."))
+  (relation :atsurae-product-line-engineering/featureNodeHasConstraint
+    (:from :atsurae-product-line-engineering/FeatureNode)
+    (:to :atsurae-product-line-engineering/FeatureConstraint)
+    (:foreign-key :atsurae-product-line-engineering/featureNodeId))
 
-  (relation :atsurae-ple/featureHasConstraint
-    (:from :atsurae-ple/FeatureNode)
-    (:to :atsurae-ple/FeatureConstraint)
-    (:foreign-key :atsurae-ple/featureId))
+  (relation :atsurae-product-line-engineering/featureModelSnapshotCaptures
+    (:from :atsurae-product-line-engineering/FeatureModelSnapshot)
+    (:to :atsurae-product-line-engineering/FeatureNode)
+    (:foreign-key :atsurae-product-line-engineering/snapshotId))
 
-  (relation :atsurae-ple/variantSelectsFeature
-    (:from :atsurae-ple/ProductVariant)
-    (:to :atsurae-ple/FeatureNode)
-    (:foreign-key :atsurae-ple/variantId))
+  (relation :atsurae-product-line-engineering/productVariantSelectsFeature
+    (:from :atsurae-product-line-engineering/ProductVariant)
+    (:to :atsurae-product-line-engineering/FeatureNode)
+    (:foreign-key :atsurae-product-line-engineering/variantId))
 
-  (relation :atsurae-ple/variantBomContainsComponent
-    (:from :atsurae-ple/VariantBom)
-    (:to :atsurae-ple/BomComponent)
-    (:foreign-key :atsurae-ple/variantBomId))
+  (relation :atsurae-product-line-engineering/productVariantHasBom
+    (:from :atsurae-product-line-engineering/ProductVariant)
+    (:to :atsurae-product-line-engineering/VariantBom)
+    (:foreign-key :atsurae-product-line-engineering/variantId))
 
-  (relation :atsurae-ple/variantBomBelongsToVariant
-    (:from :atsurae-ple/VariantBom)
-    (:to :atsurae-ple/ProductVariant)
-    (:foreign-key :atsurae-ple/variantBomId))
+  (relation :atsurae-product-line-engineering/variantBomContainsComponent
+    (:from :atsurae-product-line-engineering/VariantBom)
+    (:to :atsurae-product-line-engineering/BomComponent)
+    (:foreign-key :atsurae-product-line-engineering/variantBomId))
 
-  (relation :atsurae-ple/snapshotCapturesFeature
-    (:from :atsurae-ple/FeatureModelSnapshot)
-    (:to :atsurae-ple/FeatureNode)
-    (:foreign-key :atsurae-ple/snapshotId))
+  (cross-relation :atsurae-product-line-engineering/atsuraeProductLineEngineeringToRepositoryAnchor
+    (:from :atsurae-product-line-engineering/FeatureNode)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :atsurae-product-line-engineering/repositoryAnchorId))
 
-  (action :atsurae-ple/derive-valid-variant
-    (:target :atsurae-ple/ProductVariant)
+  (cross-relation :atsurae-product-line-engineering/atsuraeProductLineEngineeringToCanonicalParent
+    (:from :atsurae-product-line-engineering/FeatureNode)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :atsurae-product-line-engineering/canonicalTargetId))
+
+  (action :atsurae-product-line-engineering/capture-model-snapshot
+    (:target :atsurae-product-line-engineering/FeatureModelSnapshot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints."))
+    (:meaning "Creates an immutable snapshot of the current feature model tree and constraint graph, computing total counts and a content digest."))
 
-  (action :atsurae-ple/compose-variant-bom
-    (:target :atsurae-ple/VariantBom)
+  (action :atsurae-product-line-engineering/derive-valid-variant
+    (:target :atsurae-product-line-engineering/ProductVariant)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compose a bill of materials for a product variant by binding components to each selected feature."))
+    (:meaning "Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes."))
 
-  (action :atsurae-ple/capture-model-snapshot
-    (:target :atsurae-ple/FeatureModelSnapshot)
+  (action :atsurae-product-line-engineering/compose-variant-bom
+    (:target :atsurae-product-line-engineering/VariantBom)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Capture an immutable snapshot of the current feature model state for derivation and reporting."))
+    (:meaning "Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features."))
 
-  (action :atsurae-ple/validate-feature-constraint
-    (:target :atsurae-ple/FeatureConstraint)
+  (action :atsurae-product-line-engineering/register-bom-component
+    (:target :atsurae-product-line-engineering/BomComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Validate that a feature constraint is structurally consistent with the current feature model topology."))
+    (:meaning "Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata."))
 
-  (action :atsurae-ple/register-bom-component
-    (:target :atsurae-ple/BomComponent)
+  (action :atsurae-product-line-engineering/validate-feature-constraint
+    (:target :atsurae-product-line-engineering/FeatureConstraint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new component into the parts catalog for binding to feature selections."))
+    (:meaning "Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest."))
 
 )

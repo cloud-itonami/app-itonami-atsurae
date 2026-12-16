@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerBomComponent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    componentCategory: {
-      displayName: 'ComponentCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     componentId: {
@@ -53,16 +53,40 @@ export namespace registerBomComponent {
       nullable: false;
       type: 'string';
     };
-    isManufactured: {
-      displayName: 'IsManufactured';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    partNumber: {
+      displayName: 'PartNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    quantity: {
+      displayName: 'Quantity';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     unitCost: {
       displayName: 'UnitCost';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -86,10 +110,10 @@ export namespace registerBomComponent {
   };
 
   /**
-   * Register a new component into the parts catalog for binding to feature selections.
+   * Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata.
    */
   export interface Params {
-    readonly componentCategory: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,9 +127,17 @@ export namespace registerBomComponent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isManufactured?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly unitCost: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly partNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly quantity: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitCost?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace registerBomComponent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new component into the parts catalog for binding to feature selections.
+     * Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBomComponent.Params,
@@ -132,21 +164,25 @@ export namespace registerBomComponent {
 }
 
 /**
- * Register a new component into the parts catalog for binding to feature selections.
+ * Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} componentCategory
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} componentId
  * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isManufactured]
- * @param {ActionParam.PrimitiveType<"double">} unitCost
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} partNumber
+ * @param {ActionParam.PrimitiveType<"integer">} quantity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [unitCost]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} [variantBomId]
@@ -154,7 +190,7 @@ export namespace registerBomComponent {
 export interface registerBomComponent extends ActionDefinition<registerBomComponent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBomComponent';
-    description: 'Register a new component into the parts catalog for binding to feature selections.';
+    description: 'Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata.';
     displayName: 'Register BOM Component';
     modifiedEntities: {
       BomComponent: {

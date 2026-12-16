@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace composeVariantBom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     composedAt: {
       displayName: 'ComposedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     createdAt: {
@@ -39,6 +45,24 @@ export namespace composeVariantBom {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isComplete: {
+      displayName: 'IsComplete';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     totalComponentCount: {
@@ -71,13 +95,21 @@ export namespace composeVariantBom {
       nullable: false;
       type: 'string';
     };
+    variantId: {
+      displayName: 'VariantId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Compose a bill of materials for a product variant by binding components to each selected feature.
+   * Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features.
    */
   export interface Params {
-    readonly composedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly composedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -86,6 +118,12 @@ export namespace composeVariantBom {
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalComponentCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -96,12 +134,14 @@ export namespace composeVariantBom {
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly variantBomId: ActionParam.PrimitiveType<'string'>;
+
+    readonly variantId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compose a bill of materials for a product variant by binding components to each selected feature.
+     * Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: composeVariantBom.Params,
@@ -116,27 +156,32 @@ export namespace composeVariantBom {
 }
 
 /**
- * Compose a bill of materials for a product variant by binding components to each selected feature.
+ * Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} composedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [composedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} totalComponentCount
  * @param {ActionParam.PrimitiveType<"double">} totalCost
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} variantBomId
+ * @param {ActionParam.PrimitiveType<"string">} variantId
  */
 export interface composeVariantBom extends ActionDefinition<composeVariantBom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'composeVariantBom';
-    description: 'Compose a bill of materials for a product variant by binding components to each selected feature.';
+    description: "Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features.";
     displayName: 'Compose Variant BOM';
     modifiedEntities: {
       VariantBom: {

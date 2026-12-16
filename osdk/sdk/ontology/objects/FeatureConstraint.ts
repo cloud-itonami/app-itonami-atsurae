@@ -17,29 +17,33 @@ import type {
 
 export namespace FeatureConstraint {
   export type PropertyKeys =
-    | 'constraintDescription'
+    | 'canonicalTargetId'
     | 'constraintId'
     | 'constraintType'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'featureId'
+    | 'featureNodeId'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isSatisfied'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceFeatureId'
+    | 'targetFeatureId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedFeature: $SingleLinkAccessor<FeatureNode>;
+    readonly sourceFeature: $SingleLinkAccessor<FeatureNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConstraintDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly constraintDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +77,9 @@ export namespace FeatureConstraint {
     /**
      *   property status: active
      *
-     *   display name: 'FeatureId'
+     *   display name: 'FeatureNodeId'
      */
-    readonly featureId: $PropType['string'] | undefined;
+    readonly featureNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +89,33 @@ export namespace FeatureConstraint {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsSatisfied'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isSatisfied: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceFeatureId'
+     */
+    readonly sourceFeatureId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetFeatureId'
+     */
+    readonly targetFeatureId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface FeatureConstraint extends $ObjectTypeDefinition {
     strictProps: FeatureConstraint.StrictProps;
     requiredProps: 'constraintId';
     apiName: 'FeatureConstraint';
-    description: 'A structural constraint between two features: requires, excludes, or binds a part to a feature selection.';
+    description: 'A structural constraint between feature nodes (requires, excludes, binds) that governs valid variant derivation.';
     displayName: 'Feature Constraint';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface FeatureConstraint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedFeature: $ObjectMetadata.Link<FeatureNode, false>;
+      sourceFeature: $ObjectMetadata.Link<FeatureNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'constraintId';
@@ -154,9 +182,9 @@ export interface FeatureConstraint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConstraintDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      constraintDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +218,9 @@ export interface FeatureConstraint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeatureId'
+       *   display name: 'FeatureNodeId'
        */
-      featureId: $PropertyDef<'string', 'nullable', 'single'>;
+      featureNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +230,33 @@ export interface FeatureConstraint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsSatisfied'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceFeatureId'
+       */
+      sourceFeatureId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetFeatureId'
+       */
+      targetFeatureId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

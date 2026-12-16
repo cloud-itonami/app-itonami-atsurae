@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deriveValidVariant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +47,35 @@ export namespace deriveValidVariant {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    isDerivable: {
+      displayName: 'IsDerivable';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    selectedFeatureCount: {
-      displayName: 'SelectedFeatureCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    platformTier: {
+      displayName: 'PlatformTier';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    selectedFeatureIds: {
+      displayName: 'SelectedFeatureIds';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -63,12 +87,6 @@ export namespace deriveValidVariant {
       displayName: 'ValidationDigest';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    variantBomId: {
-      displayName: 'VariantBomId';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     variantId: {
@@ -86,9 +104,11 @@ export namespace deriveValidVariant {
   };
 
   /**
-   * Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints.
+   * Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly derivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -99,15 +119,19 @@ export namespace deriveValidVariant {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid: ActionParam.PrimitiveType<'boolean'>;
+    readonly isDerivable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly selectedFeatureCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly platformTier: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly selectedFeatureIds: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly variantBomId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly variantId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace deriveValidVariant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints.
+     * Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deriveValidVariant.Params,
@@ -132,29 +156,32 @@ export namespace deriveValidVariant {
 }
 
 /**
- * Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints.
+ * Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [derivedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isValid
- * @param {ActionParam.PrimitiveType<"integer">} selectedFeatureCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDerivable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} platformTier
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} selectedFeatureIds
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [variantBomId]
  * @param {ActionParam.PrimitiveType<"string">} variantId
  * @param {ActionParam.PrimitiveType<"string">} variantName
  */
 export interface deriveValidVariant extends ActionDefinition<deriveValidVariant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deriveValidVariant';
-    description: 'Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints.';
+    description: 'Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes.';
     displayName: 'Derive Valid Variant';
     modifiedEntities: {
       ProductVariant: {

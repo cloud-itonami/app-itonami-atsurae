@@ -17,23 +17,33 @@ import type {
 
 export namespace FeatureModelSnapshot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotDigest'
     | 'snapshotId'
-    | 'snapshotLabel'
+    | 'totalConstraintCount'
     | 'totalFeatureCount'
     | 'updatedAt'
     | 'validationDigest'
     | 'validVariantCount';
 
   export interface Links {
-    readonly capturedFeatures: FeatureNode.ObjectSet;
+    readonly capturedNodes: FeatureNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +77,33 @@ export namespace FeatureModelSnapshot {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotDigest'
+     */
+    readonly snapshotDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SnapshotId'
      */
     readonly snapshotId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotLabel'
+     *   display name: 'TotalConstraintCount'
      */
-    readonly snapshotLabel: $PropType['string'] | undefined;
+    readonly totalConstraintCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface FeatureModelSnapshot extends $ObjectTypeDefinition {
     strictProps: FeatureModelSnapshot.StrictProps;
     requiredProps: 'snapshotId';
     apiName: 'FeatureModelSnapshot';
-    description: 'An immutable snapshot of the feature model at a point in time, used for derivation and reporting.';
+    description: 'An immutable point-in-time capture of the entire feature model tree and its constraint graph.';
     displayName: 'Feature Model Snapshot';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface FeatureModelSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      capturedFeatures: $ObjectMetadata.Link<FeatureNode, true>;
+      capturedNodes: $ObjectMetadata.Link<FeatureNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'snapshotId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +218,33 @@ export interface FeatureModelSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotDigest'
+       */
+      snapshotDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SnapshotId'
        */
       snapshotId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotLabel'
+       *   display name: 'TotalConstraintCount'
        */
-      snapshotLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      totalConstraintCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
