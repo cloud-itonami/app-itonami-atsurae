@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-atsurae
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.atsuraeproductlineengineering.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-atsurae")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4704)
+    (:md/sha256 "a5b032f91c98094b671b137899bb913542160481cb50467d20de905b4f2109d5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1262)
+    (:md/sha256 "6e5d4233f9d3ce74fea52d1ed04ed4c2af81cbfdbe34eee560b914d13827d35a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 929)
+    (:md/sha256 "f7d2700022007e0e1927d63801f00a746a696a945650a4fd377e451f2810eda7"))
+
+)

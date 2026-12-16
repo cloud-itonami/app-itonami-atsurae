@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/atsurae-ple-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/atsurae-product-line-engineering-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-atsurae-v1';
 /**

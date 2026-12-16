@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-atsurae" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-atsurae-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.atsuraeple" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.atsuraeproductlineengineering" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiAtsurae" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Atsurae Product-Line Feature Model" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the atsurae PLE layer: a feature model of mandatory/optional/xor/or features with requires/excludes constraints, from which valid variants are derived and each variant's BOM is composed f" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/atsurae-ple-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Atsurae PLE Feature Model" as const;
+export const ONTOLOGY_SUMMARY = "Product-line engineering ontology for deriving valid product variants from feature models and composing per-variant bills of materials." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "atsuraeProductLineEngineeringToRepositoryAnchor",
+    "fromObject": "FeatureNode",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "atsuraeProductLineEngineeringToCanonicalParent",
+    "fromObject": "FeatureNode",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/atsurae-product-line-engineering-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,14 +39,18 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FeatureNode": "featureId",
+  "FeatureNode": "featureNodeId",
   "FeatureConstraint": "constraintId",
+  "FeatureModelSnapshot": "snapshotId",
   "ProductVariant": "variantId",
   "BomComponent": "componentId",
-  "VariantBom": "variantBomId",
-  "FeatureModelSnapshot": "snapshotId"
+  "VariantBom": "variantBomId"
 } as const;
 export const ACTION_BINDINGS = {
+  "capture-model-snapshot": {
+    "objectType": "FeatureModelSnapshot",
+    "primaryKey": "snapshotId"
+  },
   "derive-valid-variant": {
     "objectType": "ProductVariant",
     "primaryKey": "variantId"
@@ -33,17 +59,13 @@ export const ACTION_BINDINGS = {
     "objectType": "VariantBom",
     "primaryKey": "variantBomId"
   },
-  "capture-model-snapshot": {
-    "objectType": "FeatureModelSnapshot",
-    "primaryKey": "snapshotId"
+  "register-bom-component": {
+    "objectType": "BomComponent",
+    "primaryKey": "componentId"
   },
   "validate-feature-constraint": {
     "objectType": "FeatureConstraint",
     "primaryKey": "constraintId"
-  },
-  "register-bom-component": {
-    "objectType": "BomComponent",
-    "primaryKey": "componentId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

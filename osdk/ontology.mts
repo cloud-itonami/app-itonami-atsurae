@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-atsurae under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,23 +128,26 @@ export const objFeatureNode = defineObject({
   apiName: "FeatureNode",
   displayName: "Feature Node",
   pluralDisplayName: "Feature Nodes",
-  description: "A single feature in the product-line feature model, typed as mandatory, optional, xor, or or, with structural constraints to other features.",
-  primaryKeyPropertyApiName: "featureId",
-  titlePropertyApiName: "featureId",
+  description: "A single feature in the product-line feature model tree, carrying selection semantics (mandatory, optional, xor, or) and structural constraints.",
+  primaryKeyPropertyApiName: "featureNodeId",
+  titlePropertyApiName: "featureNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    featureId: str(),
+    featureNodeId: str(),
     featureName: str(),
-    featureType: str(),
-    isPlatformFeature: bool(),
-    featureLevel: int(),
+    selectionType: str(),
+    isRoot: bool(),
+    depth: int(),
     lastModified: ts(),
-    variantId: str(),
     snapshotId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    variantId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -110,90 +157,24 @@ export const objFeatureConstraint = defineObject({
   apiName: "FeatureConstraint",
   displayName: "Feature Constraint",
   pluralDisplayName: "Feature Constraints",
-  description: "A structural constraint between two features: requires, excludes, or binds a part to a feature selection.",
+  description: "A structural constraint between feature nodes (requires, excludes, binds) that governs valid variant derivation.",
   primaryKeyPropertyApiName: "constraintId",
   titlePropertyApiName: "constraintId",
   implementsInterfaces: interfaceMapping,
   properties: {
     constraintId: str(),
     constraintType: str(),
-    constraintDescription: str(),
-    isActive: bool(),
-    featureId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProductVariant = defineObject({
-  apiName: "ProductVariant",
-  displayName: "Product Variant",
-  pluralDisplayName: "Product Variants",
-  description: "A valid configuration derived from the feature model, representing a configured-to-order product (誂え).",
-  primaryKeyPropertyApiName: "variantId",
-  titlePropertyApiName: "variantId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    variantId: str(),
-    variantName: str(),
-    selectedFeatureCount: int(),
-    isValid: bool(),
-    derivedAt: ts(),
-    variantBomId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBomComponent = defineObject({
-  apiName: "BomComponent",
-  displayName: "BOM Component",
-  pluralDisplayName: "BOM Components",
-  description: "A part or component that can be bound to a feature selection and composed into a variant's bill of materials.",
-  primaryKeyPropertyApiName: "componentId",
-  titlePropertyApiName: "componentId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    componentId: str(),
-    componentName: str(),
-    componentCategory: str(),
-    unitCost: dbl(),
-    isManufactured: bool(),
-    variantBomId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVariantBom = defineObject({
-  apiName: "VariantBom",
-  displayName: "Variant BOM",
-  pluralDisplayName: "Variant BOMs",
-  description: "The composed bill of materials for a specific product variant, listing all components bound by the selected features.",
-  primaryKeyPropertyApiName: "variantBomId",
-  titlePropertyApiName: "variantBomId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    variantBomId: str(),
-    totalComponentCount: int(),
-    totalCost: dbl(),
-    composedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceFeatureId: str(),
+    targetFeatureId: str(),
+    isSatisfied: bool(),
+    featureNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,27 +184,113 @@ export const objFeatureModelSnapshot = defineObject({
   apiName: "FeatureModelSnapshot",
   displayName: "Feature Model Snapshot",
   pluralDisplayName: "Feature Model Snapshots",
-  description: "An immutable snapshot of the feature model at a point in time, used for derivation and reporting.",
+  description: "An immutable point-in-time capture of the entire feature model tree and its constraint graph.",
   primaryKeyPropertyApiName: "snapshotId",
   titlePropertyApiName: "snapshotId",
   implementsInterfaces: interfaceMapping,
   properties: {
     snapshotId: str(),
-    snapshotLabel: str(),
-    totalFeatureCount: int(),
-    validVariantCount: int(),
     capturedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalFeatureCount: int(),
+    totalConstraintCount: int(),
+    validVariantCount: int(),
+    snapshotDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFeatureHasConstraint = defineLink({
-  apiName: "featureHasConstraint",
+export const objProductVariant = defineObject({
+  apiName: "ProductVariant",
+  displayName: "Product Variant",
+  pluralDisplayName: "Product Variants",
+  description: "A valid configured-to-order product variant derived from the feature model, representing a specific selection of features.",
+  primaryKeyPropertyApiName: "variantId",
+  titlePropertyApiName: "variantId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    variantId: str(),
+    variantName: str(),
+    selectedFeatureIds: str(),
+    platformTier: str(),
+    isDerivable: bool(),
+    derivedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBomComponent = defineObject({
+  apiName: "BomComponent",
+  displayName: "BOM Component",
+  pluralDisplayName: "BOM Components",
+  description: "A single component entry in a bill of materials, bound to a feature selection and carrying manufacturing metadata.",
+  primaryKeyPropertyApiName: "componentId",
+  titlePropertyApiName: "componentId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    componentId: str(),
+    componentName: str(),
+    partNumber: str(),
+    quantity: int(),
+    unitCost: dbl(),
+    isRegistered: bool(),
+    variantBomId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objVariantBom = defineObject({
+  apiName: "VariantBom",
+  displayName: "Variant BOM",
+  pluralDisplayName: "Variant BOMs",
+  description: "A composed bill of materials for a specific product variant, aggregating all components bound by the variant's feature selections.",
+  primaryKeyPropertyApiName: "variantBomId",
+  titlePropertyApiName: "variantBomId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    variantBomId: str(),
+    variantId: str(),
+    totalComponentCount: int(),
+    totalCost: dbl(),
+    composedAt: ts(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkFeatureNodeHasConstraint = defineLink({
+  apiName: "featureNodeHasConstraint",
   one: {
     object: objFeatureNode,
     metadata: {
@@ -236,17 +303,40 @@ export const linkFeatureHasConstraint = defineLink({
   toMany: {
     object: objFeatureConstraint,
     metadata: {
-      apiName: "constrainedFeature",
-      displayName: "constrainedFeature",
-      pluralDisplayName: "constrainedFeature",
+      apiName: "sourceFeature",
+      displayName: "sourceFeature",
+      pluralDisplayName: "sourceFeature",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "featureId",
+  manyForeignKeyProperty: "featureNodeId",
 });
 
-export const linkVariantSelectsFeature = defineLink({
-  apiName: "variantSelectsFeature",
+export const linkFeatureModelSnapshotCaptures = defineLink({
+  apiName: "featureModelSnapshotCaptures",
+  one: {
+    object: objFeatureModelSnapshot,
+    metadata: {
+      apiName: "capturedNodes",
+      displayName: "capturedNodes",
+      pluralDisplayName: "capturedNodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFeatureNode,
+    metadata: {
+      apiName: "snapshot",
+      displayName: "snapshot",
+      pluralDisplayName: "snapshot",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "snapshotId",
+});
+
+export const linkProductVariantSelectsFeature = defineLink({
+  apiName: "productVariantSelectsFeature",
   one: {
     object: objProductVariant,
     metadata: {
@@ -268,6 +358,29 @@ export const linkVariantSelectsFeature = defineLink({
   manyForeignKeyProperty: "variantId",
 });
 
+export const linkProductVariantHasBom = defineLink({
+  apiName: "productVariantHasBom",
+  one: {
+    object: objProductVariant,
+    metadata: {
+      apiName: "bomRecords",
+      displayName: "bomRecords",
+      pluralDisplayName: "bomRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVariantBom,
+    metadata: {
+      apiName: "parentVariant",
+      displayName: "parentVariant",
+      pluralDisplayName: "parentVariant",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "variantId",
+});
+
 export const linkVariantBomContainsComponent = defineLink({
   apiName: "variantBomContainsComponent",
   one: {
@@ -282,72 +395,91 @@ export const linkVariantBomContainsComponent = defineLink({
   toMany: {
     object: objBomComponent,
     metadata: {
-      apiName: "containingBom",
-      displayName: "containingBom",
-      pluralDisplayName: "containingBom",
+      apiName: "parentBom",
+      displayName: "parentBom",
+      pluralDisplayName: "parentBom",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "variantBomId",
 });
 
-export const linkVariantBomBelongsToVariant = defineLink({
-  apiName: "variantBomBelongsToVariant",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "atsuraeProductLineEngineeringToRepositoryAnchor",
   one: {
-    object: objVariantBom,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "bom",
-      displayName: "bom",
-      pluralDisplayName: "bom",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objProductVariant,
-    metadata: {
-      apiName: "bomVariant",
-      displayName: "bomVariant",
-      pluralDisplayName: "bomVariant",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "variantBomId",
-});
-
-export const linkSnapshotCapturesFeature = defineLink({
-  apiName: "snapshotCapturesFeature",
-  one: {
-    object: objFeatureModelSnapshot,
-    metadata: {
-      apiName: "capturedFeatures",
-      displayName: "capturedFeatures",
-      pluralDisplayName: "capturedFeatures",
+      apiName: "atsuraeProductLineEngineeringGovernedRecords",
+      displayName: "atsuraeProductLineEngineeringGovernedRecords",
+      pluralDisplayName: "atsuraeProductLineEngineeringGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFeatureNode,
     metadata: {
-      apiName: "capturingSnapshot",
-      displayName: "capturingSnapshot",
-      pluralDisplayName: "capturingSnapshot",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "snapshotId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "atsuraeProductLineEngineeringToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "atsuraeProductLineEngineeringDomainItems",
+      displayName: "atsuraeProductLineEngineeringDomainItems",
+      pluralDisplayName: "atsuraeProductLineEngineeringDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFeatureNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCaptureModelSnapshot = defineCreateObjectAction({
+  objectType: objFeatureModelSnapshot,
+  apiName: "capture-model-snapshot",
+  displayName: "Capture Model Snapshot",
+  description: "Creates an immutable snapshot of the current feature model tree and constraint graph, computing total counts and a content digest.",
+  status: "active",
+  parameterConfiguration: {
+    snapshotId: reqStr(),
+    capturedAt: reqTs(),
+    totalFeatureCount: reqInt(),
+    totalConstraintCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionDeriveValidVariant = defineCreateObjectAction({
   objectType: objProductVariant,
   apiName: "derive-valid-variant",
   displayName: "Derive Valid Variant",
-  description: "Derive a new valid product variant from the feature model by selecting features that satisfy all active constraints.",
+  description: "Derives a new valid product variant from the feature model by selecting features that satisfy all structural constraints, and links it to the selected feature nodes.",
   status: "active",
   parameterConfiguration: {
     variantId: reqStr(),
     variantName: reqStr(),
-    selectedFeatureCount: reqInt(),
-    isValid: reqBool(),
+    selectedFeatureIds: reqStr(),
+    platformTier: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,51 +492,13 @@ export const actionComposeVariantBom = defineCreateObjectAction({
   objectType: objVariantBom,
   apiName: "compose-variant-bom",
   displayName: "Compose Variant BOM",
-  description: "Compose a bill of materials for a product variant by binding components to each selected feature.",
+  description: "Composes a bill of materials for a given product variant by resolving all components bound to the variant's selected features.",
   status: "active",
   parameterConfiguration: {
     variantBomId: reqStr(),
+    variantId: reqStr(),
     totalComponentCount: reqInt(),
     totalCost: reqDbl(),
-    composedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCaptureModelSnapshot = defineCreateObjectAction({
-  objectType: objFeatureModelSnapshot,
-  apiName: "capture-model-snapshot",
-  displayName: "Capture Model Snapshot",
-  description: "Capture an immutable snapshot of the current feature model state for derivation and reporting.",
-  status: "active",
-  parameterConfiguration: {
-    snapshotId: reqStr(),
-    snapshotLabel: reqStr(),
-    totalFeatureCount: reqInt(),
-    validVariantCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateFeatureConstraint = defineCreateObjectAction({
-  objectType: objFeatureConstraint,
-  apiName: "validate-feature-constraint",
-  displayName: "Validate Feature Constraint",
-  description: "Validate that a feature constraint is structurally consistent with the current feature model topology.",
-  status: "active",
-  parameterConfiguration: {
-    constraintId: reqStr(),
-    constraintType: reqStr(),
-    constraintDescription: reqStr(),
-    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +511,32 @@ export const actionRegisterBomComponent = defineCreateObjectAction({
   objectType: objBomComponent,
   apiName: "register-bom-component",
   displayName: "Register BOM Component",
-  description: "Register a new component into the parts catalog for binding to feature selections.",
+  description: "Registers a new component in the BOM catalog with part number, quantity, and unit cost metadata.",
   status: "active",
   parameterConfiguration: {
     componentId: reqStr(),
     componentName: reqStr(),
-    componentCategory: reqStr(),
-    unitCost: reqDbl(),
+    partNumber: reqStr(),
+    quantity: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateFeatureConstraint = defineCreateObjectAction({
+  objectType: objFeatureConstraint,
+  apiName: "validate-feature-constraint",
+  displayName: "Validate Feature Constraint",
+  description: "Validates whether a feature constraint is satisfied given the current feature selections, updating the isSatisfied flag and validation digest.",
+  status: "active",
+  parameterConfiguration: {
+    constraintId: reqStr(),
+    constraintType: reqStr(),
+    sourceFeatureId: reqStr(),
+    targetFeatureId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

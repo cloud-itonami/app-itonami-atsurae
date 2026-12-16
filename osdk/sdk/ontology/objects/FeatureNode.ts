@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FeatureConstraint } from './FeatureConstraint.js';
-import type { ProductVariant } from './ProductVariant.js';
 import type { FeatureModelSnapshot } from './FeatureModelSnapshot.js';
+import type { ProductVariant } from './ProductVariant.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,34 +21,51 @@ import type {
 
 export namespace FeatureNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'depth'
     | 'egressPermitted'
     | 'executionMode'
-    | 'featureId'
-    | 'featureLevel'
     | 'featureName'
-    | 'featureType'
+    | 'featureNodeId'
     | 'governanceStatus'
-    | 'isPlatformFeature'
+    | 'isRoot'
     | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'selectionType'
     | 'snapshotId'
     | 'updatedAt'
     | 'validationDigest'
     | 'variantId';
 
   export interface Links {
-    readonly capturingSnapshot: $SingleLinkAccessor<FeatureModelSnapshot>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly constraints: FeatureConstraint.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly selectingVariant: $SingleLinkAccessor<ProductVariant>;
+    readonly snapshot: $SingleLinkAccessor<FeatureModelSnapshot>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Depth'
+     */
+    readonly depth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -62,27 +81,15 @@ export namespace FeatureNode {
     /**
      *   property status: active
      *
-     *   display name: 'FeatureId'
-     */
-    readonly featureId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FeatureLevel'
-     */
-    readonly featureLevel: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'FeatureName'
      */
     readonly featureName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FeatureType'
+     *   display name: 'FeatureNodeId'
      */
-    readonly featureType: $PropType['string'] | undefined;
+    readonly featureNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,15 +99,33 @@ export namespace FeatureNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsPlatformFeature'
+     *   display name: 'IsRoot'
      */
-    readonly isPlatformFeature: $PropType['boolean'] | undefined;
+    readonly isRoot: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LastModified'
      */
     readonly lastModified: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SelectionType'
+     */
+    readonly selectionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +171,16 @@ export interface FeatureNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FeatureNode';
-  primaryKeyApiName: 'featureId';
+  primaryKeyApiName: 'featureNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FeatureNode.ObjectSet;
     props: FeatureNode.Props;
     linksType: FeatureNode.Links;
     strictProps: FeatureNode.StrictProps;
-    requiredProps: 'featureId';
+    requiredProps: 'featureNodeId';
     apiName: 'FeatureNode';
-    description: 'A single feature in the product-line feature model, typed as mandatory, optional, xor, or or, with structural constraints to other features.';
+    description: 'A single feature in the product-line feature model tree, carrying selection semantics (mandatory, optional, xor, or) and structural constraints.';
     displayName: 'Feature Node';
     icon: {
       type: 'blueprint';
@@ -164,26 +189,40 @@ export interface FeatureNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      capturingSnapshot: $ObjectMetadata.Link<FeatureModelSnapshot, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       constraints: $ObjectMetadata.Link<FeatureConstraint, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       selectingVariant: $ObjectMetadata.Link<ProductVariant, false>;
+      snapshot: $ObjectMetadata.Link<FeatureModelSnapshot, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'featureId';
+    primaryKeyApiName: 'featureNodeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Depth'
+       */
+      depth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,27 +238,15 @@ export interface FeatureNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeatureId'
-       */
-      featureId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FeatureLevel'
-       */
-      featureLevel: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'FeatureName'
        */
       featureName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FeatureType'
+       *   display name: 'FeatureNodeId'
        */
-      featureType: $PropertyDef<'string', 'nullable', 'single'>;
+      featureNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,15 +256,33 @@ export interface FeatureNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPlatformFeature'
+       *   display name: 'IsRoot'
        */
-      isPlatformFeature: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRoot: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LastModified'
        */
       lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SelectionType'
+       */
+      selectionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +310,7 @@ export interface FeatureNode extends $ObjectTypeDefinition {
     };
     rid: 'ri.FeatureNode';
     status: 'ACTIVE';
-    titleProperty: 'featureId';
+    titleProperty: 'featureNodeId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +320,7 @@ export const FeatureNode = {
   type: 'object',
   apiName: 'FeatureNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'featureId',
+  primaryKeyApiName: 'featureNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FeatureNode',

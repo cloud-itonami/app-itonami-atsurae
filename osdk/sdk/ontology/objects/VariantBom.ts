@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BomComponent } from './BomComponent.js';
 import type { ProductVariant } from './ProductVariant.js';
+import type { BomComponent } from './BomComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,23 +18,34 @@ import type {
 
 export namespace VariantBom {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'composedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalComponentCount'
     | 'totalCost'
     | 'updatedAt'
     | 'validationDigest'
-    | 'variantBomId';
+    | 'variantBomId'
+    | 'variantId';
 
   export interface Links {
-    readonly bom: ProductVariant.ObjectSet;
     readonly components: BomComponent.ObjectSet;
+    readonly parentVariant: $SingleLinkAccessor<ProductVariant>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +79,24 @@ export namespace VariantBom {
     /**
      *   property status: active
      *
+     *   display name: 'IsComplete'
+     */
+    readonly isComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'TotalComponentCount'
      */
     readonly totalComponentCount: $PropType['integer'] | undefined;
@@ -95,6 +124,12 @@ export namespace VariantBom {
      *   display name: 'VariantBomId'
      */
     readonly variantBomId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'VariantId'
+     */
+    readonly variantId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -125,7 +160,7 @@ export interface VariantBom extends $ObjectTypeDefinition {
     strictProps: VariantBom.StrictProps;
     requiredProps: 'variantBomId';
     apiName: 'VariantBom';
-    description: 'The composed bill of materials for a specific product variant, listing all components bound by the selected features.';
+    description: "A composed bill of materials for a specific product variant, aggregating all components bound by the variant's feature selections.";
     displayName: 'Variant BOM';
     icon: {
       type: 'blueprint';
@@ -134,19 +169,25 @@ export interface VariantBom extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bom: $ObjectMetadata.Link<ProductVariant, true>;
       components: $ObjectMetadata.Link<BomComponent, true>;
+      parentVariant: $ObjectMetadata.Link<ProductVariant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'variantBomId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +221,24 @@ export interface VariantBom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsComplete'
+       */
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'TotalComponentCount'
        */
       totalComponentCount: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -207,6 +266,12 @@ export interface VariantBom extends $ObjectTypeDefinition {
        *   display name: 'VariantBomId'
        */
       variantBomId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VariantId'
+       */
+      variantId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.VariantBom';
     status: 'ACTIVE';

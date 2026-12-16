@@ -18,25 +18,34 @@ import type {
 
 export namespace ProductVariant {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'derivedAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'selectedFeatureCount'
+    | 'isDerivable'
+    | 'ontologyVerificationState'
+    | 'platformTier'
+    | 'repositoryAnchorId'
+    | 'selectedFeatureIds'
     | 'updatedAt'
     | 'validationDigest'
-    | 'variantBomId'
     | 'variantId'
     | 'variantName';
 
   export interface Links {
-    readonly bomVariant: $SingleLinkAccessor<VariantBom>;
+    readonly bomRecords: VariantBom.ObjectSet;
     readonly selectedFeatures: FeatureNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +79,33 @@ export namespace ProductVariant {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsDerivable'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isDerivable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SelectedFeatureCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly selectedFeatureCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlatformTier'
+     */
+    readonly platformTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SelectedFeatureIds'
+     */
+    readonly selectedFeatureIds: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,12 +118,6 @@ export namespace ProductVariant {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VariantBomId'
-     */
-    readonly variantBomId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface ProductVariant extends $ObjectTypeDefinition {
     strictProps: ProductVariant.StrictProps;
     requiredProps: 'variantId';
     apiName: 'ProductVariant';
-    description: 'A valid configuration derived from the feature model, representing a configured-to-order product (誂え).';
+    description: 'A valid configured-to-order product variant derived from the feature model, representing a specific selection of features.';
     displayName: 'Product Variant';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface ProductVariant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bomVariant: $ObjectMetadata.Link<VariantBom, false>;
+      bomRecords: $ObjectMetadata.Link<VariantBom, true>;
       selectedFeatures: $ObjectMetadata.Link<FeatureNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'variantId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +221,33 @@ export interface ProductVariant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsDerivable'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDerivable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SelectedFeatureCount'
+       *   display name: 'OntologyVerificationState'
        */
-      selectedFeatureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlatformTier'
+       */
+      platformTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SelectedFeatureIds'
+       */
+      selectedFeatureIds: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,12 +260,6 @@ export interface ProductVariant extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VariantBomId'
-       */
-      variantBomId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

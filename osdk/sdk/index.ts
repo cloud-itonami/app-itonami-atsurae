@@ -15,6 +15,8 @@ export {
   FeatureConstraint,
   FeatureModelSnapshot,
   FeatureNode,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProductVariant,
   VariantBom,
 } from './ontology/objects.js';
